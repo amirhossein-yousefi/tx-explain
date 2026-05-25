@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training artifacts
+runs/
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+mlruns/
+
+# Data / outputs
+*.csv
+*.parquet
+*.npy
+*.h5
+attribution_reports/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Test cache
+.pytest_cache/
+.ruff_cache/
+.coverage

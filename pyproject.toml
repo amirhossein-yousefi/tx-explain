@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tx-explain"
+version = "0.1.0"
+description = "Token-level interpretability for fine-tuned text classifiers (Captum, LIME, SHAP)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Amir Yousefi" }]
+keywords = ["interpretability", "explainability", "nlp", "captum", "lime", "shap", "bert"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.40",
+    "datasets>=2.18",
+    "evaluate>=0.4",
+    "accelerate>=0.30",
+    "captum>=0.7",
+    "lime>=0.2.0.1",
+    "shap>=0.45",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "tqdm>=4.65",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+mlflow = ["mlflow>=2.10"]
+dev = ["pytest>=8.0", "ruff>=0.4", "nbstripout>=0.7"]
+
+[project.scripts]
+tx-explain-train = "tx_explain.scripts.train:main"
+tx-explain-explain = "tx_explain.scripts.explain:main"
+
+[project.urls]
+Homepage = "https://github.com/amirhossein-yousefi/tx-explain"
+Issues = "https://github.com/amirhossein-yousefi/tx-explain/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]
