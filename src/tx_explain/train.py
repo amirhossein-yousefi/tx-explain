@@ -105,7 +105,7 @@ def fine_tune(cfg: ExperimentConfig) -> str:
         args=args,
         train_dataset=encoded["train"],
         eval_dataset=encoded["validation"],
-        tokenizer=tokenizer,
+        processing_class=tokenizer,
         data_collator=data_collator,
         compute_metrics=_make_compute_metrics(cfg.metric_name, cfg.metric_average),
         callbacks=[EarlyStoppingCallback(early_stopping_patience=cfg.early_stopping_patience)],

@@ -5,7 +5,13 @@ Skips automatically if `torch`/`transformers` are unavailable.
 """
 from __future__ import annotations
 
+import os
+
 import pytest
+
+# Force CPU before importing torch/transformers — keeps the smoke test
+# deterministic and lets it run on machines with a saturated GPU.
+os.environ["CUDA_VISIBLE_DEVICES"] = ""
 
 torch = pytest.importorskip("torch")
 transformers = pytest.importorskip("transformers")
@@ -22,7 +28,7 @@ def test_saliency_smoke(tmp_path):
 
     cfg = ExperimentConfig(
         dataset="agnews",
-        model_name="prajjwal1/bert-tiny",  # ~4MB, CPU-friendly
+        model_name="hf-internal-testing/tiny-bert",  # CPU-friendly
         num_train_epochs=1,
         max_train=32,
         max_eval=16,

@@ -9,7 +9,7 @@ from tx_explain.data.base import DatasetSpec
 
 SPEC = DatasetSpec(
     name="agnews",
-    hf_path="ag_news",
+    hf_path="fancyzhx/ag_news",
     hf_config=None,
     text_col="text",
     label_col="label",
